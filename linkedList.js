@@ -14,11 +14,7 @@ export class LinkedList {
 
 	// function to check if the list is empty
 	checkEmpty() {
-		if (this.listHead == null) {
-			return true;
-		} else {
-			return false;
-		}
+		return this.listHead == null
 	}
 
 	// append a new node to the end of the list
@@ -26,8 +22,6 @@ export class LinkedList {
 
 		// create the new node
 		let newNode = new Node(value);
-		newNode.value = value;
-		newNode.next = null;
 		
 		// connect old tail.next to new node if it exists
 		if(this.listTail != null) {
@@ -51,7 +45,6 @@ export class LinkedList {
 
 		// create new node
 		let newNode = new Node(value);
-		newNode.value = value;
 		newNode.next = this.listHead;
 
 		// set new node as head
@@ -170,15 +163,56 @@ export class LinkedList {
 
 		// add null at the end to signify end of list
 		process.stdout.write('null');
+		
+		// used for new line
+		console.log()
 	}
 
 	// should insert new nodes with the given values at the given index.
 	insertAt(index, ...values) {
+		if(index > this.listSize || index < 0) throw new RangeError('Index out of range')
+		// copy head ot current node
+		let currentNode = this.listHead;
 
+		// step through list
+		for(let i = 0; i <= index; i++) {
+
+			// if were at the wanted index, add a node at that index for each value given
+			if(i == index) {
+				for(let j = 0; j < values.length; j++) {
+					// create new node
+					let newNode = new Node(values[j]);
+					// connect new node to the one after it
+					newNode.next = currentNode.next;
+					//connect old node to the new one
+					currentNode.next = newNode;
+
+					// step up in list and increment size
+					currentNode = currentNode.next;
+					this.listSize++;
+				}
+			}
+			else {
+				// step up in list
+				currentNode = currentNode.next;
+			}
+		}
 	}
 
 	// removes the node at the given index. If the given index is out of bounds throw a RangeError
 	removeAt(index) {
+		if(index > this.listSize || index < 0) throw new RangeError('Index out of range')
 
+		let currentNode = this.listHead;
+
+		for(let i = 0; i <= index; i++) {
+			if (i == index-1) {
+				currentNode.next = currentNode.next.next;
+				this.listSize--;
+			}
+			else {
+				currentNode = currentNode.next;
+			}
+		}
 	}
 }
