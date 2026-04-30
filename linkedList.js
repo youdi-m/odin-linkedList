@@ -5,11 +5,10 @@ class Node {
 	}
 }
 
-class LinkedList {
+export class LinkedList {
 	constructor() {
-		this.head = null;
-		this.tail = null;
-		this.size = 0;
+		this.listHead = null;
+		this.listTail = null;
 	}
 
 	// append a new node to the end of the list
@@ -17,11 +16,10 @@ class LinkedList {
 		let newNode = new Node(value);
 		newNode.value = value;
 		newNode.next = null;
-		this.tail = newNode;
-		this.size++;
+		this.listTail = newNode;
 
-		if(this.size == 0) {
-			this.head = newNode;
+		if(size() == 0) {
+			this.listHead = newNode;
 		}
 	}
 
@@ -29,34 +27,51 @@ class LinkedList {
 	prepend(value) {
 		let newNode = new Node(value);
 		newNode.value = value;
-		newNode.next = this.head;
-		this.head = newNode;
-		this.size++
+		newNode.next = this.listHead;
+		this.listHead = newNode;
 	}
 
 	// return the number of nodes in the list
 	size() {
-		return this.size;
+		
+
+		return 'Number of nodes in the list: ' + size;
 	}
 
-	// return value of first node in the list, if empty return undefined
+	// return value of first node in the list
 	head() {
-		return this.head;
+		return 'Value of the head: ' + this.listHead;
 	}
 
-	// return value of last node in the list, if empty return undefined
+	// return value of last node in the list
 	tail() {
-		return this.tail;
+		return 'Value of the tail: ' + this.listTail;
 	}
 
-	// should return the value of the node at the given index, if empty return undefined
+	// return the value of the node at the given index
 	at(index) {
+		if (this.listHead == null) return undefined;
 
+		let currentNode = this.listHead;
+		
+		for(let i = 0; i < index; i++) {
+			currentNode = currentNode.next;
+		}
+		
+		return 'value at index ' + index + ': ' + currentNode.value;
 	}
 
-	// should remove the head node from the list and return its value, if empty return undefined
+	// remove the head node from the list and return its value
 	pop() {
+		let oldHead = this.listHead;
+		let value = this.listHead.value;
 
+		this.listHead = this.listHead.next;
+
+		oldHead.value = undefined;
+		oldHead.next = undefined;
+
+		return 'Head moved, its value was: ' + value;
 	}
 
 	// returns true if the passed in value is in the list and otherwise returns false.
