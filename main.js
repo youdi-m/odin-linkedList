@@ -2,19 +2,12 @@ import { LinkedList } from "./linkedList.js";
 
 let myList = new LinkedList;
 
-myList.head()
-myList.size()
-myList.tail()
+myList.append(1);
+myList.append(2);
+myList.append(4);
+myList.append(6);
+myList.append(13);
+myList.prepend(0);
 
-myList.at(0)
-myList.append(3)
-myList.at(0)
-
-myList.head()
-
-myList.prepend(1)
-myList.at(1)
-
-myList.size()
-myList.head()
-myList.tail()
+myList.contains(11);
+myList.contains(13);

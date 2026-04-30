@@ -9,6 +9,7 @@ export class LinkedList {
 	constructor() {
 		this.listHead = null;
 		this.listTail = null;
+		this.listSize = 0;
 	}
 
 	// append a new node to the end of the list
@@ -18,9 +19,11 @@ export class LinkedList {
 		newNode.next = null;
 		this.listTail = newNode;
 
-		if(size() == 0) {
+		if(this.listSize == 0) {
 			this.listHead = newNode;
 		}
+
+		this.listSize++;
 	}
 
 	// append a new node to the beginning of the list
@@ -29,36 +32,37 @@ export class LinkedList {
 		newNode.value = value;
 		newNode.next = this.listHead;
 		this.listHead = newNode;
+		this.listSize++
 	}
 
 	// return the number of nodes in the list
 	size() {
-		
-
-		return 'Number of nodes in the list: ' + size;
+		return this.listSize;
 	}
 
 	// return value of first node in the list
 	head() {
-		return 'Value of the head: ' + this.listHead;
+		if (this.listHead == null) return undefined;
+
+		return this.listHead;
 	}
 
 	// return value of last node in the list
 	tail() {
-		return 'Value of the tail: ' + this.listTail;
+		if (this.listTail == null) return undefined;
+
+		return this.listTail;
 	}
 
 	// return the value of the node at the given index
 	at(index) {
-		if (this.listHead == null) return undefined;
-
 		let currentNode = this.listHead;
 		
 		for(let i = 0; i < index; i++) {
 			currentNode = currentNode.next;
 		}
 		
-		return 'value at index ' + index + ': ' + currentNode.value;
+		return currentNode.value;
 	}
 
 	// remove the head node from the list and return its value
@@ -71,12 +75,21 @@ export class LinkedList {
 		oldHead.value = undefined;
 		oldHead.next = undefined;
 
-		return 'Head moved, its value was: ' + value;
+		this.listSize--;
+
+		return value;
 	}
 
 	// returns true if the passed in value is in the list and otherwise returns false.
 	contains(value) {
+		let currentNode = this.listHead;
 
+		for(let i = 0; i < this.listSize; i++) {
+			if (currentNode.value == value) return true;
+
+			currentNode = currentNode.next;
+		}
+		return false;
 	}
 
 	// returns the index of the node containing the given value. If the value can’t be found in the list, it should return -1.
