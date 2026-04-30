@@ -12,96 +12,164 @@ export class LinkedList {
 		this.listSize = 0;
 	}
 
+	// function to check if the list is empty
+	checkEmpty() {
+		if (this.listHead == null) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+
 	// append a new node to the end of the list
 	append(value) {
+
+		// create the new node
 		let newNode = new Node(value);
 		newNode.value = value;
 		newNode.next = null;
-		this.listTail = newNode;
+		
+		// connect old tail.next to new node if it exists
+		if(this.listTail != null) {
+			this.listTail.next = newNode;
+		}
 
+		// set the new node as new tail
+		this.listTail = newNode;
+		
+		// set the new node as the head if the lst is empty
 		if(this.listSize == 0) {
 			this.listHead = newNode;
 		}
 
+		// increase list size
 		this.listSize++;
 	}
 
 	// append a new node to the beginning of the list
 	prepend(value) {
+
+		// create new node
 		let newNode = new Node(value);
 		newNode.value = value;
 		newNode.next = this.listHead;
+
+		// set new node as head
 		this.listHead = newNode;
+
+		// set new node as tail if list is empty
+		if(this.listSize == 0) {
+			this.listTail = newNode;
+		}
+
+		// increase list size
 		this.listSize++
 	}
 
 	// return the number of nodes in the list
+	// we use an int for size to keep this function O(1)
 	size() {
 		return this.listSize;
 	}
 
 	// return value of first node in the list
 	head() {
-		if (this.listHead == null) return undefined;
+		if (this.checkEmpty()) return undefined;
 
 		return this.listHead;
 	}
 
 	// return value of last node in the list
 	tail() {
-		if (this.listTail == null) return undefined;
+		if (this.checkEmpty()) return undefined;
 
 		return this.listTail;
 	}
 
 	// return the value of the node at the given index
 	at(index) {
+		if (this.checkEmpty()) return undefined;
+
+		// copy list head to new node
 		let currentNode = this.listHead;
 		
+		// step up until we get to requestde index
 		for(let i = 0; i < index; i++) {
 			currentNode = currentNode.next;
 		}
 		
+		// return value at that index
 		return currentNode.value;
 	}
 
 	// remove the head node from the list and return its value
 	pop() {
+		// get the current head
 		let oldHead = this.listHead;
-		let value = this.listHead.value;
 
+		// move head to next node
 		this.listHead = this.listHead.next;
 
-		oldHead.value = undefined;
-		oldHead.next = undefined;
-
+		// decrease list size
 		this.listSize--;
 
-		return value;
+		// return old head value
+		return oldHead.value;
 	}
 
 	// returns true if the passed in value is in the list and otherwise returns false.
 	contains(value) {
+		if (this.checkEmpty()) return undefined;
+
+		// copy head to currentNode
 		let currentNode = this.listHead;
 
+		// step through each node and compare values
+		// return true if values match
 		for(let i = 0; i < this.listSize; i++) {
 			if (currentNode.value == value) return true;
-
 			currentNode = currentNode.next;
 		}
+
+		// return false if no values matched
 		return false;
 	}
 
 	// returns the index of the node containing the given value. If the value can’t be found in the list, it should return -1.
 	// If more than one node has a value matching the given value, it should return the index of the first node with the matching value.
 	findIndex(value) {
+		if (this.checkEmpty()) return undefined;
 
+		// copy head to currentNode
+		let currentNode = this.listHead;
+
+		// step through each node and compare values
+		// return i (index) if values match
+		for(let i = 0; i < this.listSize; i++) {
+			if (currentNode.value == value) return i;
+			currentNode = currentNode.next;
+		}
+
+		// return -1 if value not found
+		return -1
 	}
 
 	// represents your LinkedList objects as strings, so you can print them out and preview them in the console.
 	// If the list is empty, it should return an empty string. The format should be: ( value ) -> ( value ) -> ( value ) -> null.
 	toString() {
+		if (this.checkEmpty()) return '';
 
+		// copy head ot currentNode
+		let currentNode = this.listHead;
+
+		// step through list and print value on same line
+		for(let i = 0; i < this.listSize; i++) {
+			process.stdout.write(currentNode.value + ' -> ');
+			currentNode = currentNode.next;
+		}
+
+		// add null at the end to signify end of list
+		process.stdout.write('null');
 	}
 
 	// should insert new nodes with the given values at the given index.
@@ -109,7 +177,7 @@ export class LinkedList {
 
 	}
 
-	// removes the node at the given index. If the given index is out of bounds (below 0 or greater than or equal to the list’s size), throw a RangeError
+	// removes the node at the given index. If the given index is out of bounds throw a RangeError
 	removeAt(index) {
 
 	}
